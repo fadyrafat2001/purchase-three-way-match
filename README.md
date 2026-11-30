@@ -13,7 +13,7 @@ Which PO lines need review because billed quantity exceeds what was received, or
 - **Not flagged but worth a look:** PO-004 received 120 of 140 ordered (invoiced 120, so it matches), and PO-012 has no receipts or invoices yet.
 - **Orphans:** one receipt (GR-ORPHAN, 15 units) and one invoice (AP-ORPHAN, EGP 1,485, 15 units at 99) point to PO-999, which does not exist. They are excluded from the matched figures and listed separately.
 
-![exceptions](exceptions.png)
+![exceptions](images/exceptions.svg)
 
 ## Method
 Receipts and invoices are split across two rows per PO line. `analysis.py` aggregates each by PO line first, then joins to the PO. Joining raw receipt and invoice rows would multiply rows. A line is an exception when invoiced quantity is above received quantity or the invoice price differs from the PO price.
